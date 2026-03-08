@@ -1,0 +1,269 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+    :root {
+        --background: 224 43% 11%;
+        --foreground: 0 0% 100%;
+        --card: 224 43% 11%;
+        --card-foreground: 0 0% 100%;
+        --popover: 224 43% 11%;
+        --popover-foreground: 0 0% 100%;
+        --primary: 217 91% 60%;
+        --primary-foreground: 0 0% 100%;
+        --secondary: 215 28% 17%;
+        --secondary-foreground: 0 0% 100%;
+        --muted: 215 28% 17%;
+        --muted-foreground: 215 20% 65%;
+        --accent: 215 28% 17%;
+        --accent-foreground: 0 0% 100%;
+        --destructive: 0 84% 60%;
+        --destructive-foreground: 0 0% 100%;
+        --border: 215 28% 20%;
+        --input: 215 28% 20%;
+        --ring: 217 91% 60%;
+        --radius: 0.5rem;
+    }
+
+    * {
+        @apply border-border;
+    }
+}
+
+*{
+    font-family: 'Poppins', sans-serif;
+}
+
+::-webkit-scrollbar {
+    width: 10px;
+  }
+  
+  ::-webkit-scrollbar-thumb {
+    background: #1d2c46;
+    border-radius: 100vh;
+    border: 3px solid #101826;
+  }
+
+.me{
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    margin: 15px 0 8px 0;
+}
+
+.message_container{
+    width: 100%;
+    height: 100%;
+    padding: 0;
+    overflow-y: auto;
+}
+
+.me .text-lg, .me .text-sm{
+    @apply shadow-lg
+}
+
+#big{
+    overflow-wrap: break-word;
+    word-wrap: break-word;
+    word-break: break-word;
+    max-width: 260px;
+}
+
+@media (min-width: 640px) {
+    #big {
+        max-width: 320px;
+    }
+}
+
+@media (min-width: 768px) {
+    #big {
+        max-width: 400px;
+    }
+}
+
+@media (min-width: 1024px) {
+    #big {
+        max-width: 400px;
+    }
+}
+
+.system{
+    @apply bg-red-600 rounded-3xl px-3 py-3 text-white mx-3 shadow-lg capitalize text-sm font-semibold;
+    background-color: #dc2626 !important;
+}
+
+@media (min-width: 640px) {
+    .system {
+        @apply px-4 mx-5 text-base py-2;
+        background-color: #dc2626 !important;
+    }
+}
+
+@media (max-width: 640px) {
+    .system {
+        @apply py-4 min-h-[50px];
+        background-color: #ef4444 !important;
+    }
+}
+
+.you{
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    margin: 15px 0 8px 0;
+}
+
+.you .text-lg, .you .text-sm{
+    @apply bg-blue-500 shadow-lg
+}
+
+@media (max-width: 640px) {
+    .me, .you {
+        margin: 10px 0 6px 0;
+    }
+    
+    .message_container {
+        padding: 8px 0;
+    }
+    
+    .message-with-code {
+        max-width: 100% !important;
+        overflow-x: hidden;
+    }
+    
+    .message-with-code pre {
+        font-size: 12px !important;
+        line-height: 1.3 !important;
+        padding: 8px 12px !important;
+    }
+    
+    .message-with-code .react-syntax-highlighter-line-number {
+        font-size: 10px !important;
+        min-width: 20px !important;
+    }
+    
+    button {
+        min-height: 44px;
+    }
+    
+    input {
+        min-height: 44px;
+        font-size: 16px;
+    }
+    
+    .system {
+        min-height: 52px;
+        line-height: 1.4;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        text-align: center;
+    }
+}
+
+.message_container {
+    -webkit-overflow-scrolling: touch;
+}
+
+.message-with-code {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    max-width: 100%;
+    width: 100%;
+}
+
+.message-with-code > div:not([class*="bg-gray-900"]) {
+    margin-bottom: 4px;
+}
+
+@media (max-width: 640px) {
+    .message-with-code > div > div {
+        max-width: calc(100vw - 32px);
+        overflow-x: auto;
+    }
+}
+
+@media (hover: none) and (pointer: coarse) {
+    button, input {
+        min-height: 48px;
+    }
+}
+
+.message-with-code {
+    max-width: none !important;
+    min-width: 300px;
+}
+
+.message-with-code .bg-gray-900 {
+    margin: 8px 0;
+    border-radius: 8px;
+    overflow: hidden;
+    max-width: 100%;
+}
+
+.mx-3.sm\:mx-5:has(.message-with-code),
+.mx-5:has(.message-with-code) {
+    max-width: 95% !important;
+    min-width: 300px;
+}
+
+@media (min-width: 640px) {
+    .mx-3.sm\:mx-5:has(.message-with-code),
+    .mx-5:has(.message-with-code) {
+        max-width: 98% !important;
+        min-width: 400px;
+    }
+}
+
+.mx-3.sm\:mx-5 .message-with-code,
+.mx-5 .message-with-code {
+    margin: -12px -16px -8px -16px;
+    padding: 0;
+    border-radius: 12px;
+    overflow: hidden;
+}
+
+@media (min-width: 640px) {
+    .mx-3.sm\:mx-5 .message-with-code,
+    .mx-5 .message-with-code {
+        margin: -16px -16px -8px -16px;
+    }
+}
+
+code {
+    font-family: 'Courier New', monospace;
+}
+
+.message-with-code pre {
+    margin: 0 !important;
+    border-radius: 0 0 8px 8px !important;
+    font-size: 13px !important;
+}
+
+@media (min-width: 640px) {
+    .message-with-code pre {
+        font-size: 14px !important;
+    }
+}
+
+.message-with-code .bg-gray-800 {
+    border-radius: 8px 8px 0 0;
+}
+
+.message-with-code > div {
+    margin: 0;
+}
+
+textarea {
+    field-sizing: content;
+}
+
+body {
+    background-image: radial-gradient(circle at 20% 20%, rgba(37, 99, 235, 0.15), transparent 35%), radial-gradient(circle at 80% 80%, rgba(59, 130, 246, 0.12), transparent 30%);
+}
+
+button, input, textarea {
+    transition: all 0.2s ease;
+}
