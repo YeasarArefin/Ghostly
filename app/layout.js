@@ -16,6 +16,9 @@ export const metadata = {
   authors: [{ name: 'YeasarArefin', url: 'https://github.com/YeasarArefin' }],
   creator: 'YeasarArefin',
   category: 'technology',
+  verification: {
+    google: 'Tn1neQL39CwIOeY5k_izCAP-apgG53JRx81IzU2K9HA',
+  },
   alternates: {
     canonical: '/',
   },
